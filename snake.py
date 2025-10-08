@@ -1,3 +1,4 @@
+import random
 import tkinter
 
 ROWS = 25
@@ -31,32 +32,59 @@ window_y = int((screen_height/2) - (window_height/2))
 
 window.geometry(f"{window_width}x{window_height}+{window_x}+{window_y}")
 
-
+#iniciar o jogo
 snake = Tile(5*TILE_SIZE, 5*TILE_SIZE)
 food = Tile(10*TILE_SIZE, 10*TILE_SIZE)
+snake.body = []
 velocityX= 0
 velocityY = 0
 
+
+#direção
 def mudanca_direcao(e):
     print(e.keysym)
 
     global velocityX, velocityY
 
-    if(e.keysym=="w"):
+    if(e.keysym=="w" and velocityY != 1):
         velocityX = 0
         velocityY = -1
-    elif(e.keysym=="s"):
+    elif(e.keysym=="s" and velocityY != -1):
         velocityX = 0
         velocityY = 1
-    elif(e.keysym=="a"):
+    elif(e.keysym=="a" and velocityX != 1):
         velocityX = -1
         velocityY = 0
-    elif(e.keysym=="d"):
+    elif(e.keysym=="d" and velocityX != -1):
         velocityX = 1
         velocityY = 0
 
+
+#funções
 def move():
-    global snake
+    global snake, food, snake_body, game_over
+    if(game_over):
+        return
+    if(snake.x < 0 or snake.x >= WINDOW_WIDTH or snake.y < 0 or snake.y >= WINDOW_HEIGHT):
+        game_over = True
+        return
+
+
+    if(snake.x == food.x and snake.y == food.y):
+        snake.body.append(Tile(food.x, food.y))
+        food.x = random.randint(0, COLS-1)*TILE_SIZE
+        food.y = random.randint(0, ROWS-1)*TILE_SIZE
+
+    #adicionar parte da cobra
+    for i in range(len(snake.body)-1, -1, -1):
+        tile = snake.body[i]
+        if(i == 0):
+            tile.x = snake.x
+            tile.y = snake.y
+        else:
+            prev_tile = snake.body[i-1]
+            tile.x = prev_tile.x
+            tile.y = prev_tile.y
 
     snake.x += velocityX * TILE_SIZE
     snake.y += velocityY * TILE_SIZE
@@ -66,12 +94,15 @@ def draw():
     move()
     canvas.delete("all")
 
+#comida
+    canvas.create_rectangle(food.x, food.y, food.x + TILE_SIZE, food.y + TILE_SIZE, fill="red")
+#cobra
     canvas.create_rectangle(snake.x, snake.y, snake.x + TILE_SIZE, snake.y + TILE_SIZE, fill = "black")
+
+    for tile in snake.body:
+        canvas.create_rectangle(tile.x, tile.y, tile.x + TILE_SIZE, tile.y + TILE_SIZE, fill = "black")
     canvas.configure(bg="light green")
-    window.after(100, draw)
-
-    canvas.create_rectangle(food.x, food.y, food.x + TILE_SIZE, food.y + TILE_SIZE, fill = "red")
-
+    window.after(120, draw)
 
 draw()
 
