@@ -7,6 +7,13 @@ um projeto desenvolvido em Python que recria o clássico jogo da cobrinha. Este 
   <li>Interface gráfica</li>
   <li>Interatividade com o usuário</li>
   <li>Boas práticas de programação</li>
-  <li>Boas práticas de programação</li>
   <li>Estruturas de dados</li>
+</ul>
+<hr>
+<h3>Funcionalidades</h3>
+<ul>
+  <li>Movimentação da cobrinha(obs: é usado WASD</li>
+  <li>Comida gerada aleatoriamente na tela.</li>
+  <li>Crescimento da cobrinha ao comer a comida.</li>
+  <li>Contador de pontuação e recorde.</li>
 </ul>
