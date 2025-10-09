@@ -19,5 +19,4 @@ um projeto desenvolvido em Python que recria o clássico jogo da cobrinha. Este 
   <li>Reinicio da partida</li>
 </ul>
 <hr>
-![image alt](https://github.com/ryansilva-2003/Snake_Game_in_Python/blob/f1c35a27e2699b7a4099eec903d01d6b1eaafed0/cobra.JPG)
 
