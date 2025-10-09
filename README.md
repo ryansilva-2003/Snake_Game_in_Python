@@ -24,7 +24,7 @@ um projeto desenvolvido em Python que recria o clássico jogo da cobrinha. Este 
   <h3>Tecnologias usadas</h3>
   <ul>
     <li>Python</li>
-    <li>tkinter</li>
+    <li>Tkinter</li>
     <li>Persistência de recorde com <code>shelve</code></li>
   </ul>
 </p>
