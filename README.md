@@ -19,4 +19,5 @@ um projeto desenvolvido em Python que recria o clássico jogo da cobrinha. Este 
   <li>Reinicio da partida</li>
 </ul>
 <hr>
+![Image](https://github.com/user-attachments/assets/e28970f6-b806-48ee-82d3-ef9a81a4796e)
 
