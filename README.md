@@ -19,7 +19,27 @@ um projeto desenvolvido em Python que recria o clássico jogo da cobrinha. Este 
   <li>Reinicio da partida</li>
 </ul>
 <hr>
-<div style="text-align: center;">
 <img src="https://github.com/user-attachments/assets/80b1ba45-3ad3-42f9-865f-c9e9ac37d9cf" alt="game_image" width = 500 >
-</div>
+<p>
+  <h3>Tecnologias usadas</h3>
+  <ul>
+    <li>Python</li>
+    <li>tkinter</li>
+    <li>Persistência de recorde com <code>shelve</code></li>
+  </ul>
+</p>
+<hr>
+<h3>Objetivo do jogo</h3>
+Controlar a cobrinha para comer a comida que aparece na tela, fazendo com que ela cresça a cada alimento consumido, sem colidir com as paredes ou com o próprio corpo. Quanto mais comida, maior a pontuação do jogador.
+<hr>
+<h3>Futuras adições</h3>
+<ul>
+  <li>Níveis de dificuldade;</li>
+  <li>Interface mais elaborada;</li>
+  <li>Customização da cobrinha;</li>
+  <li>Animações da comida</li>
+</ul>
+<hr>
+<h3>Autor</h3>
+Projeto desenvolvido por Ryan.
 
