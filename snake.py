@@ -1,5 +1,11 @@
 import random
 import tkinter
+import shelve
+
+with shelve.open("snake") as db:
+    if "record" not in db:
+        db["record"] = 0
+    record = db["record"]
 
 ROWS = 25
 COLS = 25
@@ -47,6 +53,10 @@ def mudanca_direcao(e):
     print(e.keysym)
 
     global velocityX, velocityY, game_over
+    if game_over and e.keysym == "r":
+        reiniciar_jogo()
+        return
+
     if(game_over):
         return
 
@@ -62,6 +72,18 @@ def mudanca_direcao(e):
     elif(e.keysym=="d" and velocityX != -1):
         velocityX = 1
         velocityY = 0
+
+def reiniciar_jogo():
+    global snake, food, velocityX, velocityY, game_over, score, record
+    snake.x = 5 * TILE_SIZE
+    snake.y = 5 * TILE_SIZE
+    snake.body = []
+    food.x = 10 * TILE_SIZE
+    food.y = 10 * TILE_SIZE
+    velocityX = 0
+    velocityY = 0
+    score = 0
+    game_over = False
 
 
 #funções
@@ -99,22 +121,30 @@ def move():
     snake.x += velocityX * TILE_SIZE
     snake.y += velocityY * TILE_SIZE
 
+
 def draw():
-    global snake, food, snake_body, game_over, score
+    global snake, food, snake_body, game_over, score, record
     move()
     canvas.delete("all")
 
 #comida
     canvas.create_rectangle(food.x, food.y, food.x + TILE_SIZE, food.y + TILE_SIZE, fill="red")
 #cobra
-    canvas.create_rectangle(snake.x, snake.y, snake.x + TILE_SIZE, snake.y + TILE_SIZE, fill = "black")
+    canvas.create_rectangle(snake.x, snake.y, snake.x + TILE_SIZE, snake.y + TILE_SIZE, fill = "#006400")
 
     for tile in snake.body:
-        canvas.create_rectangle(tile.x, tile.y, tile.x + TILE_SIZE, tile.y + TILE_SIZE, fill = "black")
+        canvas.create_rectangle(tile.x, tile.y, tile.x + TILE_SIZE, tile.y + TILE_SIZE, fill = "green")
     canvas.configure(bg="light green")
 
     if(game_over):
+        if score > record:
+            record = score
+            with shelve.open("snake") as db:
+                db["record"] = record
+
         canvas.create_text(WINDOW_WIDTH/2, WINDOW_HEIGHT/2, font = "Arial", text= f"GAME OVER: {score}", fill = "black")
+        canvas.create_text(WINDOW_WIDTH/2, WINDOW_HEIGHT/2 + 40, font = "Arial", text= f"Recorde: {record}", fill = "black")
+        canvas.create_text(WINDOW_WIDTH / 2, WINDOW_HEIGHT/2 + 70 , font="Arial", text="Pressione R para reiniciar", fill="black")
     else:
         canvas.create_text(30, 20, font = "Arial", text= f"Score: {score}", fill = "black")
     window.after(120, draw)
